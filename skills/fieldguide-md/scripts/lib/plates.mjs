@@ -94,11 +94,11 @@ function tree(kind) {
     // weeping
     s += trunk(4.5, 40);
     const r = rng(21);
-    for (let x = 25; x <= 75; x += 4.2) {
-      const y0 = 34 + Math.abs(x - 50) * 0.18;
-      const y1 = 66 + r() * 22 - Math.abs(x - 50) * 0.25;
+    for (let x = 21; x <= 79; x += 3.6) {
+      const y0 = 30 + Math.abs(x - 50) * 0.1;
+      const y1 = 68 + r() * 20 - Math.abs(x - 50) * 0.2;
       const bend = (r() - 0.5) * 6;
-      s += P('s2', `M${n1(x - 1.4)} ${n1(y0)}C${n1(x + bend)} ${n1(y0 + 14)} ${n1(x - bend)} ${n1(y1 - 16)} ${n1(x + 0.5)} ${n1(y1)}L${n1(x + 1.2)} ${n1(y1)}C${n1(x - bend + 1.4)} ${n1(y1 - 16)} ${n1(x + bend + 1.2)} ${n1(y0 + 14)} ${n1(x + 1.4)} ${n1(y0)}Z`);
+      s += P('s2', `M${n1(x - 2.2)} ${n1(y0)}C${n1(x - 1 + bend)} ${n1(y0 + 14)} ${n1(x - bend)} ${n1(y1 - 16)} ${n1(x + 0.4)} ${n1(y1)}L${n1(x + 1.4)} ${n1(y1)}C${n1(x - bend + 2)} ${n1(y1 - 16)} ${n1(x + 1 + bend)} ${n1(y0 + 14)} ${n1(x + 2.2)} ${n1(y0)}Z`);
     }
     s += P('s2', blob(50, 27, 28, 17, 9, 5)) + P('hl', blob(42, 21, 14, 8, 6, 8)) + tex(50, 28, 27, 15, 18, 3);
     marks = [[36, 24], [26, 62], [50, 84], [72, 58]];
@@ -202,17 +202,20 @@ function leaf(kind) {
     marks = [[22, 40], [50, 8], [78, 62], [50, 90]];
   } else {
     // needles
-    s += P('lg', 'M6 88C28 76 58 56 92 26');
-    for (let u = 0.1; u < 1; u += 0.085) {
-      const x = 6 + (92 - 6) * u;
-      const y = 88 - (88 - 26) * Math.pow(u, 0.9) - 2 * Math.sin(u * 3);
-      for (const a of [-84, -62, 62, 84]) {
-        const ang = -36 + a;
-        s += P('fr', `M${n1(x)} ${n1(y)}L${xy(pol(x, y, 22 - u * 7, ang))}`);
+    // Pine twig: needles sweep forward in bundles, and a cone hangs below.
+    s += P('lg', 'M6 84C28 74 56 56 86 30');
+    for (let u = 0.1; u < 0.99; u += 0.09) {
+      const x = 6 + 80 * u;
+      const y = 84 - 54 * Math.pow(u, 0.9) - 2 * Math.sin(u * 3);
+      const len = 22 - u * 9;
+      for (const a of [-46, -24, 24, 46]) {
+        s += P('fr', `M${n1(x)} ${n1(y)}L${xy(pol(x, y, len, -33 + a))}`);
       }
     }
-    s += at(E('s4', 0, 14, 8, 14) + P('ln', 'M-6 4Q0 8 6 4M-7 10Q0 15 7 10M-7 17Q0 22 7 17M-5 24Q0 28 5 24'), 30, 74, 0.95, 12);
-    marks = [[78, 24], [34, 82], [58, 50], [14, 82]];
+    const cone = [];
+    for (let k = 0; k < 4; k++) for (let j = 0; j < 3; j++) cone.push(P('ln', `M${n1(-8 + j * 5.4)} ${n1(5 + k * 7)}Q${n1(-5.3 + j * 5.4)} ${n1(10 + k * 7)} ${n1(-2.6 + j * 5.4)} ${n1(5 + k * 7)}`));
+    s += at(P('s3', 'M0 0C-12 6 -12 26 -1 38C10 26 12 6 0 0Z') + cone.join(''), 28, 71, 0.62, 6);
+    marks = [[78, 24], [34, 84], [58, 50], [12, 82]];
   }
   return { svg: s, marks };
 }
@@ -274,7 +277,14 @@ function flower(kind) {
     for (const [x, y] of [[46, 12], [52, 10], [49, 16], [55, 15], [43, 17]]) s += C('s1', x, y, 2.4);
     marks = [[50, 13], [66, 36], [36, 52], [30, 84]];
   } else if (kind === 'trumpet') {
-    s += P('fr', 'M8 92C30 86 34 64 20 58C8 54 10 40 34 44') + at(P('s2', HEART) + P('ln', 'M0 0L0 -16'), 26, 84, 1.1, -28) + at(P('s2', HEART) + P('ln', 'M0 0L0 -16'), 64, 88, 0.95, 24);
+    // The vine climbs from the ground to the flower, and each heart-shaped leaf hangs from it on a short stalk.
+    const hleaf = (ax, ay, dirDeg, sc) => {
+      const a = dirDeg - 90;
+      const t = [ax - 16 * sc * Math.sin(rad(a)), ay + 16 * sc * Math.cos(rad(a))];
+      return at(P('s2', HEART) + P('ln', 'M0 0L0 -16'), t[0], t[1], sc, a);
+    };
+    s += P('fr', 'M42 93C30 84 22 76 34 68C46 62 40 58 56 56') + P('fr', 'M42 93C52 90 58 86 66 84');
+    s += hleaf(34, 68, 200, 0.95) + hleaf(66, 84, 20, 0.85) + hleaf(40, 84, 150, 0.8);
     const pts = [];
     for (let i = 0; i < 10; i++) pts.push(pol(56, 34, i % 2 ? 22 : 25, -90 + i * 36));
     s += P('s1', smooth(pts)) + C('s3', 56, 34, 9) + P('ln', Array.from({ length: 5 }, (_, i) => `M56 34L${xy(pol(56, 34, 23, -90 + i * 72))}`).join(''));
@@ -411,10 +421,16 @@ function shore(kind) {
     marks = [[52, 12], [50, 40], [70, 62], [36, 80]];
   } else if (kind === 'limpet') {
     s += E('s4', 50, 80, 41, 7) + P('s1', 'M10 79C14 52 34 22 50 18C66 22 86 52 90 79Q50 88 10 79Z');
-    for (let i = 0; i < 11; i++) {
-      const x = 12 + i * 7.6;
-      s += P('ln', `M50 20Q${n1(50 + (x - 50) * 0.42)} 48 ${n1(x)} ${n1(79 + Math.sin((i / 10) * Math.PI) * 4)}`);
+    const rib = (i) => {
+      const x = 10 + i * 6.67;
+      return [`${n1(50 + (x - 50) * 0.42)} 48`, `${n1(x)} ${n1(79 + Math.sin((i / 12) * Math.PI) * 4)}`];
+    };
+    for (let i = 0; i < 12; i += 2) {
+      const [c0, e0] = rib(i);
+      const [c1, e1] = rib(i + 1);
+      s += P('s2', `M50 20Q${c0} ${e0}L${e1}Q${c1} 50 20Z`);
     }
+    for (let i = 0; i <= 12; i++) s += P('ln', `M50 20Q${rib(i)[0]} ${rib(i)[1]}`);
     s += P('hl', 'M44 28C38 42 30 56 26 66C34 50 44 40 50 30Z') + C('s3', 50, 19, 2.6);
     marks = [[50, 18], [32, 52], [70, 60], [50, 84]];
   } else if (kind === 'mussel') {
@@ -431,8 +447,9 @@ function shore(kind) {
         s += P('lg', `M${x0} ${y}L${x0 + sd * 15} ${y - 6 + j}L${x0 + sd * 21} ${y + 9 + j * 2}`);
       }
       s += P('lg', `M${50 + sd * 14} 44L${50 + sd * 24} 32L${50 + sd * 28} 24`);
-      const cx = 50 + sd * 30;
-      s += at(P('s1', smooth([[-10, 4], [-8, -6], [2, -9], [10, -3], [9, 5], [0, 8]])) + P('s1', 'M-9 -5L-14 -16L-4 -9Z') + P('ln', 'M-8 -3L2 2'), cx, 18, 1, sd * 10);
+      // Pincer: a round palm, a fixed finger and a moving finger that curve towards each other.
+      const cx = 50 + sd * 28;
+      s += at(E('s1', 0, 0, 9, 8) + P('s1', 'M-8 -3C-14 -12 -9 -23 2 -28C-1 -19 0 -11 2 -4Z') + P('s1', 'M8 -3C13 -10 10 -19 5 -24C4 -17 4 -11 2 -4Z') + P('ln', 'M2 -4C3 -10 3 -18 3 -24'), cx, 32, 0.85, -sd * 10);
       s += P('ln', `M${50 + sd * 6} 40L${50 + sd * 7} 32`) + C('s4', 50 + sd * 7, 31, 2.3);
     }
     s += P('s1', smooth([[26, 56], [32, 42], [50, 38], [68, 42], [74, 56], [66, 72], [50, 76], [34, 72]]));
@@ -450,31 +467,57 @@ function shore(kind) {
     s += C('s3', 50, 54, 4.2);
     marks = [[50, 14], [50, 54], [82, 44], [30, 84]];
   } else if (kind === 'wrack') {
-    const frond = (x, y, a, len, depth) => {
-      const loc = smooth([[0, 0], [len * 0.3, -len * 0.16], [len * 0.75, -len * 0.14], [len, 0], [len * 0.75, len * 0.14], [len * 0.3, len * 0.16]]);
-      let o = at(P('s1', loc) + P('ln', `M0 0L${n1(len * 0.92)} 0`), x, y, 1, a);
+    // Bladder wrack: flat forking straps with a midrib, paired round bladders and swollen tips.
+    const strap = (x, y, a, len, w, depth, bend) => {
+      const dir = rad(a);
+      const nx = -Math.sin(dir);
+      const ny = Math.cos(dir);
+      const cen = [];
+      const L = [];
+      const R = [];
+      const N = 12;
+      for (let i = 0; i <= N; i++) {
+        const t = i / N;
+        const off = Math.sin(t * Math.PI) * len * 0.07 * bend;
+        const c = [x + Math.cos(dir) * len * t + nx * off, y + Math.sin(dir) * len * t + ny * off];
+        const h = (w / 2) * (0.7 + 0.3 * Math.sin(Math.PI * Math.min(1, t * 1.4))) * (1 - 0.18 * t) * (1 + 0.1 * Math.sin(t * 22 + depth));
+        cen.push(c);
+        L.push([c[0] + nx * h, c[1] + ny * h]);
+        R.push([c[0] - nx * h, c[1] - ny * h]);
+      }
+      let o = P('s1', smooth(L.concat(R.reverse()))) + P('ln', smooth(cen.slice(0, N), false));
+      for (const t of [0.3, 0.6]) {
+        const i = Math.round(t * N);
+        for (const sd of [-1, 1]) o += C('s3', cen[i][0] + nx * sd * w * 0.27, cen[i][1] + ny * sd * w * 0.27, w * 0.2);
+      }
+      const end = cen[N];
       if (depth > 0) {
-        const t = pol(x, y, len * 0.96, a);
-        o += frond(t[0], t[1], a - 30, len * 0.82, depth - 1) + frond(t[0], t[1], a + 30, len * 0.82, depth - 1);
-        for (const sd of [-1, 1]) {
-          const m = pol(x, y, len * 0.5, a);
-          const off = pol(m[0], m[1], len * 0.17, a + 90 * sd);
-          o += C('s3', off[0], off[1], 2.3);
-        }
+        o += strap(end[0], end[1], a - 30, len * 0.92, w * 0.88, depth - 1, -1) + strap(end[0], end[1], a + 30, len * 0.92, w * 0.88, depth - 1, 1);
+      } else {
+        o += E('s2', end[0] + Math.cos(dir) * 1.5, end[1] + Math.sin(dir) * 1.5, w * 0.62, w * 0.42, a);
       }
       return o;
     };
-    s += frond(50, 88, -90, 22, 3) + E('s4', 50, 90, 7, 3.2);
-    marks = [[50, 66], [32, 30], [68, 28], [50, 90]];
+    s += E('s4', 50, 89, 11, 3.6) + strap(50, 88, -90, 25, 9, 2, 1);
+    marks = [[50, 74], [30, 34], [70, 34], [50, 90]];
   } else {
-    s += P('s1', 'M16 62C14 30 34 16 50 16C66 16 86 30 84 62C80 80 20 80 16 62Z');
-    for (const fr of [-0.78, -0.4, 0, 0.4, 0.78]) {
-      const x1 = 50 + fr * 34;
-      s += P('ln', `M50 17C${n1(50 + fr * 50)} 30 ${n1(50 + fr * 52)} 58 ${n1(50 + fr * 30)} 77`);
-      for (const t of [0.22, 0.4, 0.58, 0.76]) s += C('s3', 50 + (x1 - 50) * Math.sin(t * 1.5) * 1.1, 17 + t * 60, 1.15);
+    // Sea urchin: a round test with ridges of bumps, ringed by long spines.
+    const cy = 52;
+    const spines = [];
+    for (let i = 0; i < 29; i++) {
+      const a = -205 + (230 / 28) * i;
+      const r0 = 24;
+      const r1 = i % 2 ? 34 : 39;
+      spines.push(`M${xy(pol(50, cy, r0, a))}L${xy(pol(50, cy, r1, a))}`);
     }
-    s += E('s3', 50, 20, 6, 3) + E('s4', 50, 78, 9, 3.2);
-    marks = [[50, 20], [28, 42], [72, 44], [50, 78]];
+    s += P('lg', spines.join(''));
+    s += C('s1', 50, cy, 26);
+    for (const fr of [-0.74, -0.37, 0, 0.37, 0.74]) {
+      s += P('ln', `M50 ${cy - 25}C${n1(50 + fr * 50)} ${cy - 14} ${n1(50 + fr * 50)} ${cy + 14} 50 ${cy + 25}`);
+      for (const t of [-0.6, -0.2, 0.2, 0.6]) s += C('s3', 50 + fr * 25 * Math.sqrt(1 - t * t), cy + t * 22, 1.5);
+    }
+    s += P('hl', `M34 ${cy - 12}C38 ${cy - 22} 46 ${cy - 24} 50 ${cy - 24}C44 ${cy - 18} 38 ${cy - 10} 34 ${cy - 12}Z`);
+    marks = [[50, 12], [20, 52], [80, 52], [50, 80]];
   }
   return { svg: s, marks };
 }
