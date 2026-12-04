@@ -1,0 +1,226 @@
+# Trees of a fictional town park. Real tree names, original text.
+title: Trees of Marlowe Green Park
+subtitle: A pocket guide to the trees along the Long Walk
+author: The Friends of Marlowe Green
+edition: First edition
+lang: en
+theme: victorian
+paper: a6
+notice: Leaves and bark change with season and age. Check each tree against a real branch in your hand.
+intro: |
+  This guide follows the Long Walk from the bandstand to the pond.
+
+  - Look at the leaf first, then the bark, then the shape of the crown.
+  - Turn to the page a look-alike points to when two trees seem the same.
+
+groups:
+  - id: broadleaf
+    name: Broadleaf
+  - id: conifer
+    name: Conifers
+  - id: waterside
+    name: Waterside
+  - id: berry
+    name: Berry trees
+
+entries:
+  - id: english-oak
+    name: English oak
+    sci: Quercus robur
+    group: broadleaf
+    plate: tree-spreading
+    features:
+      - Wide crown on a short, thick trunk
+      - Leaves with rounded lobes and almost no stalk
+      - Acorns on long stalks in autumn
+    size: 20-30 m tall
+    season:
+      leaves: apr-oct
+      acorns: sep-nov
+    habitat: Open lawns, old parkland and hedgerows.
+    lookalikes:
+      - name: Turkey oak
+        tell: Acorn cups look shaggy, like moss.
+
+  - id: silver-birch
+    name: Silver birch
+    sci: Betula pendula
+    alt: [Lady of the woods]
+    group: broadleaf
+    plate: tree-columnar
+    tint: '#9fbf72'
+    features:
+      - White bark that peels in thin sheets
+      - Slim, drooping twigs
+      - Small leaves with toothed edges
+    size: 15-25 m tall
+    season:
+      leaves: apr-oct
+      catkins: mar-apr
+    habitat: Light, open ground and the edge of the pond woods.
+
+  - id: common-beech
+    name: Common beech
+    sci: Fagus sylvatica
+    group: broadleaf
+    plate: tree-round
+    tint: '#8bb865'
+    features:
+      - Smooth grey bark like an elephant's leg
+      - Oval leaves with a wavy edge
+      - Long, pointed buds in winter
+    size: 25-35 m tall
+    season:
+      leaves: apr-oct
+      nuts: sep-oct
+    habitat: Deep soil on the slope above the bandstand.
+    lookalikes:
+      - ref: hornbeam
+        tell: Hornbeam leaves are pleated and sharply toothed.
+
+  - id: hornbeam
+    name: Hornbeam
+    sci: Carpinus betulus
+    group: broadleaf
+    plate: leaf-serrate
+    tint: '#7fa856'
+    tint2: '#4f8a46'
+    features:
+      - Leaf edge with fine double teeth
+      - Deep side veins that give a pleated look
+      - Twisted, fluted trunk
+    size: 15-25 m tall
+    season:
+      leaves: apr-oct
+      seeds: aug-oct
+    habitat: Clipped hedges and the edge of the Long Walk.
+    lookalikes:
+      - ref: common-beech
+        tell: Beech leaves have a smooth, wavy edge.
+
+  - id: sycamore
+    name: Sycamore
+    sci: Acer pseudoplatanus
+    group: broadleaf
+    plate: leaf-maple
+    features:
+      - Leaf with five blunt, toothed lobes
+      - Winged seeds that spin as they fall
+      - Bark that flakes in pale patches
+    size: 20-30 m tall
+    season:
+      leaves: apr-oct
+      seeds: aug-oct
+    habitat: Windy corners, car parks and path edges.
+    lookalikes:
+      - ref: norway-maple
+        tell: Norway maple lobes end in sharp points.
+
+  - id: norway-maple
+    name: Norway maple
+    sci: Acer platanoides
+    group: broadleaf
+    plate: leaf-maple
+    tint: '#a8c070'
+    features:
+      - Leaf lobes that end in long, sharp points
+      - A leaf stalk that oozes milky sap when snapped
+      - Bright yellow colour in autumn
+    size: 15-25 m tall
+    season:
+      leaves: apr-oct
+      flowers: apr-may
+    habitat: Streets and the car park beside the gate.
+    lookalikes:
+      - ref: sycamore
+        tell: Sycamore lobes are blunt and the leaf is thicker.
+
+  - id: scots-pine
+    name: Scots pine
+    sci: Pinus sylvestris
+    group: conifer
+    plate: leaf-needles
+    features:
+      - Two blue-green needles in each pair
+      - Orange, flaking bark high on the trunk
+      - Small, egg-shaped cones
+    size: 20-30 m tall
+    season:
+      needles: all
+      cones: all
+    habitat: Dry, sandy ground by the old bowling green.
+
+  - id: norway-spruce
+    name: Norway spruce
+    sci: Picea abies
+    group: conifer
+    plate: tree-conical
+    features:
+      - Neat cone shape with drooping lower branches
+      - Single, stiff, four-sided needles
+      - Long, hanging cones
+    size: 25-40 m tall
+    season:
+      needles: all
+      cones: sep-dec
+    habitat: Shady beds behind the tea hut.
+    lookalikes:
+      - name: Silver fir
+        tell: Fir cones stand upright on the branch.
+
+  - id: weeping-willow
+    name: Weeping willow
+    sci: Salix babylonica
+    group: waterside
+    plate: tree-weeping
+    features:
+      - Long, trailing branches that touch the water
+      - Narrow leaves, pale underneath
+      - Wide, rounded crown
+    size: 10-20 m tall
+    season:
+      leaves: apr-oct
+      catkins: apr-may
+    habitat: The pond edge and the stream bank.
+    lookalikes:
+      - name: Crack willow
+        tell: Crack willow branches grow up and out, not down.
+
+  - id: rowan
+    name: Rowan
+    sci: Sorbus aucuparia
+    alt: [Mountain ash]
+    group: berry
+    plate: leaf-compound
+    tint: '#d9503a'
+    features:
+      - Leaf made of many paired, toothed leaflets
+      - Flat heads of cream flowers in spring
+      - Bright orange-red berries in autumn
+    size: 5-12 m tall
+    season:
+      flowers: may-jun
+      berries: aug-oct
+    habitat: The bandstand lawn and the hill path.
+    lookalikes:
+      - ref: wild-ash
+        tell: Ash leaves face each other in pairs; rowan leaves alternate.
+
+  - id: wild-ash
+    name: Ash
+    sci: Fraxinus excelsior
+    group: berry
+    plate: leaf-compound
+    tint2: '#6f9a4a'
+    features:
+      - Leaves in opposite pairs along the stalk
+      - Black, velvety buds in winter
+      - Bunches of winged seeds called keys
+    size: 20-30 m tall
+    season:
+      leaves: may-oct
+      keys: aug-feb
+    habitat: Damp ground along the stream.
+    lookalikes:
+      - ref: rowan
+        tell: Rowan leaflets are toothed and the twigs bear berries.

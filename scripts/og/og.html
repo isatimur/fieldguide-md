@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fieldguide MD social preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Hanken+Grotesk:wght@400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 640px; overflow: hidden; }
+  body { background: #e6eadf; color: #14231d; font-family: "Hanken Grotesk", system-ui, sans-serif; position: relative; }
+  .copy { position: absolute; left: 76px; top: 0; bottom: 0; width: 600px; display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+  .name { font: 500 22px/1 "DM Mono", ui-monospace, monospace; letter-spacing: .12em; text-transform: uppercase; color: #4c5e55; }
+  h1 { font-family: "Newsreader", Georgia, serif; font-weight: 500; font-size: 112px; line-height: .92; letter-spacing: -.025em; }
+  h1 em { font-style: italic; color: #1d5a46; }
+  p { font-size: 31px; line-height: 1.3; color: #3e5047; max-width: 560px; }
+  .tabs { display: flex; gap: 10px; margin-top: 6px; }
+  .tabs i { display: block; width: 46px; height: 14px; border-radius: 7px; }
+  .pg { position: absolute; width: 330px; box-shadow: 0 2px 4px rgba(20,35,29,.14), 0 30px 54px rgba(20,35,29,.3); background: #fff; }
+  .a { left: 690px; top: 70px; transform: rotate(-6deg); }
+  .b { left: 830px; top: 28px; transform: rotate(2deg); z-index: 2; }
+  .c { left: 960px; top: 90px; transform: rotate(8deg); }
+  .edge { position: absolute; right: 0; top: 0; bottom: 0; width: 20px; background: #0f261f; }
+</style>
+</head>
+<body>
+  <div class="copy">
+    <div class="name">agent skill · pocket field guides</div>
+    <h1>Fieldguide <em>MD</em></h1>
+    <p>Turn notes on plants, birds or anything else into a pocket field guide.</p>
+    <div class="tabs"><i style="background:#e4572e"></i><i style="background:#2e86ab"></i><i style="background:#f2a900"></i><i style="background:#1f9d8a"></i><i style="background:#8a5bd6"></i></div>
+  </div>
+  <img class="pg a" src="../../site/shots/victorian-entry.jpg" alt="">
+  <img class="pg c" src="../../site/shots/mycology-entry.jpg" alt="">
+  <img class="pg b" src="../../site/shots/ranger-entry.jpg" alt="">
+  <div class="edge"></div>
+</body>
+</html>

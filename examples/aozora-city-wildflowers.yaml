@@ -1,0 +1,162 @@
+# 架空の「あおぞら市」の野の花ずかん。名前は実在の植物、文章はすべてオリジナル。
+title: あおぞら市 野の花ずかん
+subtitle: 道ばたと河原で出会う八つの花
+author: あおぞら市みどりの会
+edition: ポケット版
+lang: ja
+theme: detective
+paper: a6
+intro: |
+  散歩のとき、花を見つけたら足を止めましょう。
+  まず花びらの数、つぎに葉の形、さいごに生えている場所を見ます。
+
+  - 摘むまえに、写真をとって名前をしらべよう
+  - 似ている花は、ページの数字でたしかめよう
+
+groups:
+  - id: spring
+    name: 春の花
+  - id: summer
+    name: 夏の花
+  - id: autumn
+    name: 秋の花
+
+entries:
+  - id: tanpopo
+    name: タンポポ
+    sci: Taraxacum
+    alt: [蒲公英]
+    group: spring
+    plate: flower-daisy
+    tint: '#f6c40f'
+    features:
+      - 黄色い小さな花びらがぎっしり集まっている
+      - 葉はぎざぎざで、根もとに広がる
+      - 花がおわると白い綿毛になる
+    size: 10-30 cm くらい
+    season:
+      花: mar-may
+      綿毛: apr-jun
+    habitat: 道ばた、公園、田んぼのあぜ。
+    lookalikes:
+      - name: ブタナ
+        tell: 茎が長くのび、枝わかれする。
+
+  - id: sumire
+    name: スミレ
+    sci: Viola
+    group: spring
+    plate: flower-five
+    tint: '#7a4fc0'
+    features:
+      - 紫色の花びらが五枚、横むきにさく
+      - 葉はハートのような形
+      - 花の後ろに小さなふくろ(距)がある
+    size: 5-15 cm
+    season:
+      花: mar-may
+    habitat: 石垣のすきま、道ばた、日当たりのよい土手。
+
+  - id: nazuna
+    name: ナズナ
+    sci: Capsella bursa-pastoris
+    alt: [ペンペン草]
+    group: spring
+    plate: flower-raceme
+    features:
+      - 白くて小さな花が茎の先にさく
+      - ハートに似た平たい実が下につく
+      - 根もとの葉は地面にはりつく
+    size: 10-40 cm
+    season:
+      花: mar-jun
+    habitat: 畑のまわり、空き地、道ばた。
+
+  - id: shirotsumekusa
+    name: シロツメクサ
+    sci: Trifolium repens
+    alt: [クローバー]
+    group: spring
+    plate: flower-clover
+    tint: '#f2e6ee'
+    features:
+      - まるい白い花の玉
+      - 葉は三枚で、うす白いすじが入る
+      - 茎が地面をはって広がる
+    size: 10-30 cm
+    season:
+      花: apr-sep
+    habitat: 芝生、河原、校庭。
+
+  - id: hirugao
+    name: ヒルガオ
+    sci: Calystegia pubescens
+    group: summer
+    plate: flower-trumpet
+    tint: '#f2a2bd'
+    features:
+      - ラッパの形の、うすいピンクの花
+      - 茎がほかの植物にまきつく
+      - 昼のあいだ花がひらいている
+    size: 1-2 m(つるののび)
+    season:
+      花: jun-aug
+    habitat: フェンス、草むら、畑のふち。
+    lookalikes:
+      - name: コヒルガオ
+        tell: 葉のもとが耳のように広がり、茎に細いひれがある。
+
+  - id: noazami
+    name: ノアザミ
+    sci: Cirsium japonicum
+    group: summer
+    plate: flower-daisy
+    tint: '#c0508f'
+    tint2: '#5f8f4a'
+    features:
+      - 赤むらさきの花がてっぺんにさく
+      - 葉のふちにするどいとげがある
+      - 花のつけ根がねばる
+    size: 50-100 cm
+    season:
+      花: may-aug
+    habitat: 土手、草地、河原。
+    lookalikes:
+      - ref: nokongiku
+        tell: ノコンギクの葉にとげはない。
+
+  - id: higanbana
+    name: ヒガンバナ
+    sci: Lycoris radiata
+    alt: [曼珠沙華]
+    group: autumn
+    plate: flower-spider
+    tint: '#d8352a'
+    features:
+      - 赤い花びらが反りかえり、長いおしべがのびる
+      - 葉のない一本の茎に花がさく
+      - 花のあとに細い葉がのびる
+    size: 30-60 cm
+    season:
+      花: sep-oct
+    habitat: 田んぼのあぜ、土手、墓地のまわり。
+    caution: 球根に毒がある。さわったら手をあらおう。
+
+  - id: nokongiku
+    name: ノコンギク
+    sci: Aster microcephalus
+    group: autumn
+    plate: flower-daisy
+    tint: '#b9a2e0'
+    tint2: '#5f8f4a'
+    features:
+      - うすいむらさきの小さな花
+      - 葉がざらざらしている
+      - 中心は黄色い
+    size: 50-100 cm
+    season:
+      花: aug-nov
+    habitat: 道ばた、草地、山のふもと。
+    lookalikes:
+      - ref: noazami
+        tell: ノアザミは葉にとげがあり、春から夏にさく。

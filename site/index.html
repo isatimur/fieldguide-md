@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldguide MD · Turn notes on plants, birds or anything else into a pocket field guide.</title>
+<meta name="description" content="Turn notes on plants, birds or anything else into a pocket field guide. An open-source agent skill and zero-dependency Node CLI.">
+<link rel="canonical" href="https://isatimur.github.io/fieldguide-md/">
+<meta name="theme-color" content="#e6eadf">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fieldguide MD">
+<meta property="og:description" content="Turn notes on plants, birds or anything else into a pocket field guide.">
+<meta property="og:url" content="https://isatimur.github.io/fieldguide-md/">
+<meta property="og:image" content="https://isatimur.github.io/fieldguide-md/og.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Three pages of a pocket field guide in different themes, beside the words Fieldguide MD.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&amp;family=Hanken+Grotesk:wght@400..800&amp;family=DM+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<ul class="edge" aria-label="Sections">
+  <li><a href="#how">How</a></li>
+  <li><a href="#themes">Themes</a></li>
+  <li><a href="#examples">Examples</a></li>
+  <li><a href="#install">Install</a></li>
+</ul>
+
+<header class="top">
+  <div class="wrap top-row">
+    <a class="wordmark" href="./"><img src="favicon.svg" width="30" height="30" alt="">Fieldguide MD</a>
+    <a class="gh" href="https://github.com/isatimur/fieldguide-md">github.com/isatimur/fieldguide-md</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="label">Open-source agent skill</p>
+        <h1>Turn notes on plants, birds or anything else into a <em>pocket field guide.</em></h1>
+        <p class="lede">Write what you know about each species. Get a small printed book: a drawing with numbered marks, a month bar, a size ruler, look-alike page links, an index and colour tabs on the page edge.</p>
+        <div class="cta">
+          <a class="btn" href="#install">Install the skill</a>
+          <a class="btn btn-quiet" href="examples/marlowe-green-trees-victorian.html">Open a sample guide</a>
+        </div>
+        <p class="one-liner"><code>npx skills add isatimur/fieldguide-md</code></p>
+      </div>
+      <div class="fan">
+        <a class="p1" href="examples/marlowe-green-trees-victorian.html"><img src="shots/victorian-entry.jpg" width="794" height="1118" alt="A species page in the Victorian theme: an engraved oak, a Roman plate number, a month bar and a size ruler"></a>
+        <a class="p2" href="examples/thistledown-garden-birds-ranger.html"><img src="shots/ranger-entry.jpg" width="794" height="1118" alt="A species page in the Ranger theme: a flat colour robin on a rounded card with pill month marks"></a>
+        <a class="p3" href="examples/hollowbeck-wood-fungi-mycology.html"><img src="shots/mycology-entry.jpg" width="794" height="1118" alt="A species page in the Mycology theme: a glowing fly agaric on a dark page with a danger note"></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="what-title">
+    <div class="wrap">
+      <h2 id="what-title">One page for each species.</h2>
+      <ul class="facts">
+        <li style="--c: var(--t1)"><b><i class="sw"></i>Notes in, book out</b>Write a short YAML file. Check it. Print it as an A6 or A5 booklet, or on US Letter.</li>
+        <li style="--c: var(--t2)"><b><i class="sw"></i>Cross-checked</b>Every look-alike must name a species in your guide. The check fails if a page points nowhere.</li>
+        <li style="--c: var(--t3)"><b><i class="sw"></i>Drawn, not downloaded</b>Forty-three drawn plates, from oak to starfish. Or point an entry at your own picture.</li>
+        <li style="--c: var(--t4)"><b><i class="sw"></i>Any language</b>Japanese, Arabic and Hebrew work. Right-to-left pages set themselves.</li>
+        <li style="--c: var(--t5)"><b><i class="sw"></i>No dependencies</b>One Node script. Playwright is optional, for PDF export.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <h2 id="how-title">How it works</h2>
+      <p class="ask">“Make a pocket guide to the ten birds at our feeder. Use the notes in birds.txt.”</p>
+      <ol class="steps">
+        <li>
+          <h3>Write the notes</h3>
+          <p>Your agent turns your notes into one entry per species. You can edit the file by hand.</p>
+<pre><b>- name:</b> Robin
+  <b>sci:</b> Erithacus rubecula
+  <b>group:</b> small-brown
+  <b>plate:</b> bird-robin
+  <b>features:</b>
+    - Orange-red face and breast
+    - Round body, thin dark beak
+  <b>size:</b> 12-14 cm long
+  <b>season:</b> {seen: all, song: oct-mar}</pre>
+        </li>
+        <li>
+          <h3>Check it</h3>
+          <p>The check reads every field. It names the line of any slip and the species a look-alike should point to.</p>
+<pre>npx github:isatimur/fieldguide-md validate guide.yaml
+
+ok: guide.yaml is valid
+(10 species, 4 groups)</pre>
+        </li>
+        <li>
+          <h3>Pick a theme, print</h3>
+          <p>The agent shows your guide in three themes. You pick one. It writes one HTML file that prints page by page.</p>
+<pre>npx github:isatimur/fieldguide-md render guide.yaml --theme ranger --out guide.html</pre>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="themes" class="dark" aria-labelledby="themes-title">
+    <div class="wrap">
+      <h2 id="themes-title">Five themes, five voices.</h2>
+      <p class="section-lede">Each theme has its own type, drawing style and layout. Every image here is real output from the engine. Open one to read the whole guide.</p>
+      <div class="themes">
+        <figure>
+          <a class="shot" href="examples/marlowe-green-trees-victorian.html"><img src="shots/victorian-entry.jpg" width="794" height="1118" loading="lazy" alt="Victorian theme: an engraved oak tree with cross-hatching, double rules and a Roman plate number"></a>
+          <figcaption><span class="name">victorian</span><b>Naturalist</b>Engraved plates, old-style serif, pigment tabs.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/thistledown-garden-birds-ranger.html"><img src="shots/ranger-entry.jpg" width="794" height="1118" loading="lazy" alt="Ranger theme: a blue tit in flat colour on a rounded card with pill month marks"></a>
+          <figcaption><span class="name">ranger</span><b>Ranger app</b>Rounded cards, flat colour, spruce and lime.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/sandwick-bay-strandline-sketchbook.html"><img src="shots/sketchbook-entry.jpg" width="794" height="1118" loading="lazy" alt="Sketchbook theme: a watercolour periwinkle shell with handwritten labels and washi tape"></a>
+          <figcaption><span class="name">sketchbook</span><b>Watercolor</b>Handwriting, pencil lines and soft washes.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/aozora-city-wildflowers-detective.html"><img src="shots/detective-entry.jpg" width="794" height="1118" loading="lazy" alt="Detective theme: a dandelion on graph paper, in Japanese, with red clue badges on a yellow page"></a>
+          <figcaption><span class="name">detective</span><b>Nature detective</b>For kids: clue badges, sticker cards, sunshine yellow.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="examples/hollowbeck-wood-fungi-mycology.html"><img src="shots/mycology-entry.jpg" width="794" height="1118" loading="lazy" alt="Mycology theme: a glowing fly agaric on a near-black page with spore rings"></a>
+          <figcaption><span class="name">mycology</span><b>Night cabinet</b>Dark pages, glowing plates, loud safety notes.</figcaption>
+        </figure>
+      </div>
+      <div class="covers" role="group" aria-label="The five covers">
+        <img src="shots/victorian-cover.jpg" width="794" height="1118" loading="lazy" alt="Victorian cover: an engraved tree in a double frame above a small-caps title">
+        <img src="shots/ranger-cover.jpg" width="794" height="1118" loading="lazy" alt="Ranger cover: a robin on a pale card over a dark spruce page with a lime title">
+        <img src="shots/sketchbook-cover.jpg" width="794" height="1118" loading="lazy" alt="Sketchbook cover: a shell on a paper card taped to a blue cloth cover">
+        <img src="shots/detective-cover.jpg" width="794" height="1118" loading="lazy" alt="Detective cover: a dandelion inside a magnifying glass between caution-tape stripes">
+        <img src="shots/mycology-cover.jpg" width="794" height="1118" loading="lazy" alt="Mycology cover: a fly agaric glowing on a black page with an italic title">
+      </div>
+    </div>
+  </section>
+
+  <section class="band" aria-labelledby="inside-title">
+    <div class="wrap inside">
+      <figure><img src="shots/sketchbook-entry.jpg" width="794" height="1118" loading="lazy" alt="A species page in the Sketchbook theme with the plate, marks, season, size and look-alikes"></figure>
+      <div>
+        <h2 id="inside-title">Inside a page</h2>
+        <p class="section-lede">A page is built to be read in the field with one hand, in the time it takes to look up and back down.</p>
+        <ul class="parts">
+          <li><i class="n">1</i><span><b>Plate and ID marks.</b> Two to four short marks. Each number sits on the drawing where you should look.</span></li>
+          <li><i class="n">2</i><span><b>Month bar.</b> Up to three rows, such as leaves, flowers and fruit.</span></li>
+          <li><i class="n">3</i><span><b>Size ruler.</b> A real scale, from the numbers you give it.</span></li>
+          <li><i class="n">4</i><span><b>Look-alikes.</b> A short “tell” and the page number of the other species.</span></li>
+          <li><i class="n">5</i><span><b>Colour tabs and an index.</b> Find a group by its tab. Find a name, or another name, in the index.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="examples" aria-labelledby="examples-title">
+    <div class="wrap">
+      <h2 id="examples-title">Five sample guides</h2>
+      <p class="section-lede">All places and people are made up. The species are real. Each guide is shown in the theme it was written for, and you can open it in the other four.</p>
+      <ul class="examples">
+        <li style="--c: var(--t1)">
+          <i class="swatch" aria-hidden="true"></i>
+          <div><h3>Trees of Marlowe Green Park</h3><p>Eleven park trees, with a pair of maples and a pair of beeches to tell apart.</p></div>
+          <div class="links"><a href="examples/marlowe-green-trees-victorian.html">victorian</a><a href="examples/marlowe-green-trees-ranger.html">ranger</a><a href="examples/marlowe-green-trees-sketchbook.html">sketchbook</a><a href="examples/marlowe-green-trees-detective.html">detective</a><a href="examples/marlowe-green-trees-mycology.html">mycology</a></div>
+        </li>
+        <li style="--c: var(--t2)">
+          <i class="swatch" aria-hidden="true"></i>
+          <div><h3>Garden Birds of Thistledown Close</h3><p>Ten regulars at a feeder, from the wren to the wood pigeon.</p></div>
+          <div class="links"><a href="examples/thistledown-garden-birds-ranger.html">ranger</a><a href="examples/thistledown-garden-birds-victorian.html">victorian</a><a href="examples/thistledown-garden-birds-sketchbook.html">sketchbook</a><a href="examples/thistledown-garden-birds-detective.html">detective</a><a href="examples/thistledown-garden-birds-mycology.html">mycology</a></div>
+        </li>
+        <li style="--c: var(--t4)">
+          <i class="swatch" aria-hidden="true"></i>
+          <div><h3>Sandwick Bay Strandline</h3><p>Shells, crabs, a starfish and two seaweeds from a beach that is not on any map.</p></div>
+          <div class="links"><a href="examples/sandwick-bay-strandline-sketchbook.html">sketchbook</a><a href="examples/sandwick-bay-strandline-victorian.html">victorian</a><a href="examples/sandwick-bay-strandline-ranger.html">ranger</a><a href="examples/sandwick-bay-strandline-detective.html">detective</a><a href="examples/sandwick-bay-strandline-mycology.html">mycology</a></div>
+        </li>
+        <li style="--c: var(--t5)">
+          <i class="swatch" aria-hidden="true"></i>
+          <div><h3>Fungi of Hollowbeck Wood</h3><p>Eight fungi, with a clear “never eat from this guide” note on every page.</p></div>
+          <div class="links"><a href="examples/hollowbeck-wood-fungi-mycology.html">mycology</a><a href="examples/hollowbeck-wood-fungi-victorian.html">victorian</a><a href="examples/hollowbeck-wood-fungi-ranger.html">ranger</a><a href="examples/hollowbeck-wood-fungi-sketchbook.html">sketchbook</a><a href="examples/hollowbeck-wood-fungi-detective.html">detective</a></div>
+        </li>
+        <li style="--c: var(--t3)">
+          <i class="swatch" aria-hidden="true"></i>
+          <div><h3>あおぞら市 野の花ずかん</h3><p>A Japanese city wildflower list for children, sorted by spring, summer and autumn.</p></div>
+          <div class="links"><a href="examples/aozora-city-wildflowers-detective.html">detective</a><a href="examples/aozora-city-wildflowers-victorian.html">victorian</a><a href="examples/aozora-city-wildflowers-ranger.html">ranger</a><a href="examples/aozora-city-wildflowers-sketchbook.html">sketchbook</a><a href="examples/aozora-city-wildflowers-mycology.html">mycology</a></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="install" class="band" aria-labelledby="install-title">
+    <div class="wrap">
+      <h2 id="install-title">Install</h2>
+      <div class="install">
+        <div>
+          <h3>Claude Code plugin</h3>
+          <pre><code>/plugin marketplace add isatimur/fieldguide-md
+/plugin install fieldguide-md@fieldguide-md</code></pre>
+        </div>
+        <div>
+          <h3>Any agent, via skills.sh</h3>
+          <pre><code>npx skills add isatimur/fieldguide-md</code></pre>
+        </div>
+        <div>
+          <h3>Command line, no install</h3>
+          <pre><code>npx github:isatimur/fieldguide-md render guide.yaml --out guide.html</code></pre>
+        </div>
+      </div>
+      <p class="note">Node 20 or newer. Nothing else to install. Print with margins “None” and background graphics on.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <a class="wordmark" href="./"><img src="favicon.svg" width="30" height="30" alt="">Fieldguide MD</a>
+    <p>Open source under the MIT licence. <a href="https://github.com/isatimur/fieldguide-md">Source on GitHub</a>.</p>
+    <p class="more">More agent skills: <a href="https://github.com/isatimur/presentation-md">presentation-md</a>, <a href="https://github.com/isatimur/menu-md">menu-md</a>, <a href="https://github.com/isatimur/invoice-md">invoice-md</a>, <a href="https://github.com/isatimur/certificate-md">certificate-md</a>.</p>
+  </div>
+</footer>
+</body>
+</html>

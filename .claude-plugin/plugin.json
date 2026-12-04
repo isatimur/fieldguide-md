@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "fieldguide-md",
+  "displayName": "Fieldguide MD",
+  "version": "0.1.0",
+  "description": "Turn notes on plants, birds or anything else into a pocket field guide. One print-ready HTML booklet with five themes. Install: /plugin marketplace add isatimur/fieldguide-md.",
+  "author": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "homepage": "https://isatimur.github.io/fieldguide-md/",
+  "repository": "https://github.com/isatimur/fieldguide-md",
+  "license": "MIT",
+  "keywords": ["field-guide", "nature", "printable", "agent-skill", "claude-code", "claude-skill"]
+}

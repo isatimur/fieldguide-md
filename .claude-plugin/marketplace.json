@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace-manifest.json",
+  "name": "fieldguide-md",
+  "owner": {
+    "name": "Timur Isachenko",
+    "url": "https://github.com/isatimur"
+  },
+  "description": "Turn notes on plants, birds or anything else into a pocket field guide. Install via /plugin marketplace add isatimur/fieldguide-md or npx skills add isatimur/fieldguide-md.",
+  "plugins": [
+    {
+      "name": "fieldguide-md",
+      "source": "./",
+      "description": "fieldguide-md skill: species notes → YAML → validate → theme previews → one print-ready HTML booklet.",
+      "homepage": "https://isatimur.github.io/fieldguide-md/",
+      "license": "MIT",
+      "keywords": ["field-guide", "nature", "printable", "agent-skill"]
+    }
+  ]
+}

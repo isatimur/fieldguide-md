@@ -1,0 +1,10 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Fieldguide MD",
+      "description": "Turn notes on plants, birds or anything else into a pocket field guide.",
+      "skills": ["fieldguide-md"]
+    }
+  ]
+}

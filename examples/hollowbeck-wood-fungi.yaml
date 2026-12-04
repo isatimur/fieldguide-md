@@ -1,0 +1,165 @@
+# Mushrooms of a fictional wood. Real fungus names, original text.
+# This is an identification aid only. It never says a fungus is safe to eat.
+title: Fungi of Hollowbeck Wood
+subtitle: A field notebook for looking, not for picking
+author: Hollowbeck Wood Walkers
+edition: Autumn walk
+lang: en
+theme: mycology
+paper: a6
+notice: Never eat a wild fungus because of this guide. Safe and deadly kinds look alike.
+intro: |
+  Look at the whole fungus, from the cap to the base. Note the underside and the habitat.
+  Take a photo and leave it where it grows.
+
+groups:
+  - id: gills
+    name: Gills
+  - id: pores
+    name: Pores and shelves
+  - id: clusters
+    name: Clusters
+
+entries:
+  - id: fly-agaric
+    name: Fly agaric
+    sci: Amanita muscaria
+    group: gills
+    plate: mushroom-spotted
+    tint: '#e0382c'
+    features:
+      - Bright red cap with white flecks
+      - Ring on the stem, and a swollen base
+      - White gills under the cap
+    size: 8-20 cm tall
+    season:
+      seen: aug-nov
+    habitat: Under birch and pine.
+    caution: Poisonous. Do not touch your mouth after handling.
+    lookalikes:
+      - ref: blusher
+        tell: The blusher has a dull brown cap and turns pink when cut.
+
+  - id: blusher
+    name: The blusher
+    sci: Amanita rubescens
+    group: gills
+    plate: mushroom-convex
+    tint: '#b98a6e'
+    features:
+      - Dull brown cap with pale scabs
+      - Flesh slowly turns pink when cut or bruised
+      - Ring on the stem
+    size: 8-15 cm tall
+    season:
+      seen: jun-nov
+    habitat: Under mixed trees.
+    caution: Looks much like deadly species. Never eat on a guess.
+    lookalikes:
+      - ref: fly-agaric
+        tell: The fly agaric is bright red with white flecks.
+
+  - id: shaggy-ink-cap
+    name: Shaggy ink cap
+    sci: Coprinus comatus
+    alt: [Lawyer's wig]
+    group: gills
+    plate: mushroom-bell
+    tint: '#e9e4d6'
+    features:
+      - Tall, white, shaggy cap shaped like a bullet
+      - Gills turn black and drip as the cap ages
+      - Slim, white stem with a loose ring
+    size: 10-30 cm tall
+    season:
+      seen: apr-nov
+    habitat: Grass verges, paths and disturbed ground.
+    caution: Changes in hours. Never rely on a single feature.
+
+  - id: chanterelle
+    name: Chanterelle
+    sci: Cantharellus cibarius
+    group: gills
+    plate: mushroom-funnel
+    tint: '#e8b23a'
+    features:
+      - Egg-yolk yellow funnel
+      - Blunt ridges, not true gills, under the cap
+      - Fruity smell
+    size: 4-10 cm tall
+    season:
+      seen: jul-nov
+    habitat: Mossy ground under oak and beech.
+    caution: Has look-alikes that can make you ill. Do not eat on a guess.
+    lookalikes:
+      - name: False chanterelle
+        tell: It is more orange, with thin, forked true gills.
+
+  - id: penny-bun
+    name: Penny bun
+    sci: Boletus edulis
+    alt: [Cep]
+    group: pores
+    plate: mushroom-bolete
+    tint: '#8a5a38'
+    features:
+      - Brown, bun-shaped cap
+      - Sponge of pores under the cap, white then olive
+      - Thick, pale stem with a fine net on top
+    size: 8-25 cm tall
+    season:
+      seen: aug-nov
+    habitat: Under oak, beech and spruce.
+    caution: Several boletes look alike and some taste foul. Do not eat on a guess.
+    lookalikes:
+      - ref: bitter-bolete
+        tell: The bitter bolete has pink pores and a dark net on the stem.
+
+  - id: bitter-bolete
+    name: Bitter bolete
+    sci: Tylopilus felleus
+    group: pores
+    plate: mushroom-bolete
+    tint: '#a8845c'
+    features:
+      - Tan cap that is a little duller than a penny bun
+      - Pores that turn pink with age
+      - Coarse dark net on the stem
+    size: 7-15 cm tall
+    season:
+      seen: jul-oct
+    habitat: Under pine and spruce, on acid soil.
+    lookalikes:
+      - ref: penny-bun
+        tell: The penny bun has white pores and a pale net.
+
+  - id: birch-bracket
+    name: Birch bracket
+    sci: Fomitopsis betulina
+    group: pores
+    plate: mushroom-bracket
+    tint: '#d3c1a4'
+    features:
+      - Hoof-shaped shelf on a dead birch
+      - Smooth, pale top with a rolled edge
+      - Tiny pores underneath, no gills
+    size: 10-25 cm wide
+    season:
+      seen: all
+    habitat: Dying and dead birch trunks.
+
+  - id: honey-fungus
+    name: Honey fungus
+    sci: Armillaria mellea
+    group: clusters
+    plate: mushroom-cluster
+    tint: '#c9954a'
+    features:
+      - Honey-coloured caps in dense clumps
+      - Ring on the stem
+      - Black, boot-lace strands under bark
+    size: 5-15 cm tall
+    season:
+      seen: sep-nov
+    habitat: Stumps and the base of living trees.
+    caution: Has poisonous look-alikes. Do not eat on a guess.

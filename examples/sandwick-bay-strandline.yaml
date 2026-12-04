@@ -1,0 +1,199 @@
+# Things found on a fictional beach. Real shore names, original text.
+title: Sandwick Bay Strandline
+subtitle: What the tide leaves behind
+author: A beachcomber's notebook
+edition: Low-tide edition
+lang: en
+theme: sketchbook
+paper: a6
+intro: |
+  Walk the strandline slowly, from the dry sand toward the sea.
+
+  - Look first at what is washed up, then at what clings to the rocks.
+  - Leave living animals where you find them.
+
+groups:
+  - id: shells
+    name: Shells
+  - id: creatures
+    name: Crabs and stars
+  - id: weed
+    name: Seaweed
+
+entries:
+  - id: periwinkle
+    name: Flat periwinkle
+    sci: Littorina littoralis
+    group: shells
+    plate: shore-spiral
+    tint: '#e8c25a'
+    features:
+      - Small, smooth and rounded
+      - Short, blunt spire
+      - Colour from lemon yellow to olive
+    size: 8-16 mm
+    season:
+      found: all
+    habitat: Tangled weed on the middle of the shore.
+    lookalikes:
+      - ref: dog-whelk
+        tell: The dog whelk has a pointed spire and a notched mouth.
+
+  - id: dog-whelk
+    name: Dog whelk
+    sci: Nucella lapillus
+    group: shells
+    plate: shore-spiral
+    tint: '#efe6d2'
+    features:
+      - Pointed spire and a wide last whorl
+      - Ridges that run around the shell
+      - A short notch at the mouth
+    size: 2-4 cm
+    season:
+      found: all
+    habitat: Rock crevices near mussels and barnacles.
+    lookalikes:
+      - ref: periwinkle
+        tell: The periwinkle has a blunt spire and no notch.
+
+  - id: limpet
+    name: Common limpet
+    sci: Patella vulgata
+    group: shells
+    plate: shore-limpet
+    tint: '#c9b99a'
+    features:
+      - Low cone with ridges running down
+      - Oval rim, rough to the touch
+      - Clamps tight to rock
+    size: 3-6 cm
+    season:
+      found: all
+    habitat: Bare rock from the middle to the upper shore.
+
+  - id: mussel
+    name: Blue mussel
+    sci: Mytilus edulis
+    group: shells
+    plate: shore-mussel
+    tint: '#33407a'
+    features:
+      - Long, wedge-shaped shell
+      - Smooth outside with fine growth rings
+      - Blue-black outside and pearly inside
+    size: 4-8 cm
+    season:
+      found: all
+    habitat: Dense beds on rock and old posts.
+    lookalikes:
+      - name: Razor shell
+        tell: Razor shells are straight and long, like a cut-throat razor.
+
+  - id: scallop
+    name: Queen scallop
+    sci: Aequipecten opercularis
+    group: shells
+    plate: shore-scallop
+    tint: '#e9b1a0'
+    features:
+      - Fan shape with two small ears
+      - Ribs that fan out from the hinge
+      - Pink, orange, cream or brown
+    size: 5-9 cm
+    season:
+      found: oct-mar
+    habitat: Empty shells on the strandline after storms.
+    lookalikes:
+      - name: Cockle
+        tell: Cockles are round and have no ears.
+
+  - id: shore-crab
+    name: Shore crab
+    sci: Carcinus maenas
+    group: creatures
+    plate: shore-crab
+    tint: '#5f8a52'
+    features:
+      - Rounded shell with five teeth by each eye
+      - Two claws of unequal size
+      - Green, brown or orange
+    size: 4-8 cm
+    season:
+      found: all
+      moulted: may-sep
+    habitat: Rock pools, weed and under stones.
+    lookalikes:
+      - name: Velvet swimming crab
+        tell: Velvet crabs have red eyes and a hairy, blue-tinged shell.
+
+  - id: starfish
+    name: Common starfish
+    sci: Asterias rubens
+    group: creatures
+    plate: shore-starfish
+    tint: '#e57a47'
+    features:
+      - Five arms and a small central disc
+      - Rows of tiny bumps along each arm
+      - Orange, brown or purple
+    size: 10-30 cm
+    season:
+      found: all
+    habitat: Low shore pools and washed up after rough seas.
+    lookalikes:
+      - name: Brittle star
+        tell: Brittle stars have thin, snake-like arms.
+
+  - id: sea-urchin
+    name: Sea urchin test
+    sci: Echinus esculentus
+    group: creatures
+    plate: shore-urchin
+    tint: '#c487b4'
+    features:
+      - Round, domed, hollow shell
+      - Neat rows of small bumps
+      - Spines are gone; only the case remains
+    size: 5-10 cm
+    season:
+      found: oct-mar
+    habitat: Delicate and rare on the strandline; handle with care.
+
+  - id: bladderwrack
+    name: Bladderwrack
+    sci: Fucus vesiculosus
+    group: weed
+    plate: shore-wrack
+    tint: '#8d8b3d'
+    tint2: '#6d7a3a'
+    features:
+      - Forked fronds with a clear midrib
+      - Paired air bladders that pop when squeezed
+      - Olive-brown colour
+    size: 30-90 cm
+    season:
+      found: all
+    habitat: Rocks on the middle shore.
+    lookalikes:
+      - ref: serrated-wrack
+        tell: Serrated wrack has toothed edges and no bladders.
+
+  - id: serrated-wrack
+    name: Serrated wrack
+    sci: Fucus serratus
+    group: weed
+    plate: shore-wrack
+    tint: '#8a7a3e'
+    tint2: '#5f7238'
+    features:
+      - Toothed, saw-like edges on each frond
+      - Midrib but no air bladders
+      - Grows lower on the shore than bladderwrack
+    size: 30-70 cm
+    season:
+      found: all
+    habitat: Rocks near the low-tide line.
+    lookalikes:
+      - ref: bladderwrack
+        tell: Bladderwrack has smooth edges and paired bladders.

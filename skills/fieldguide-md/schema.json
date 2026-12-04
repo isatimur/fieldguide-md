@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/isatimur/fieldguide-md/main/schema/fieldguide-md.schema.json",
+  "title": "Fieldguide MD guide",
+  "description": "A pocket field guide: groups, then species entries. Rendered to a print-ready booklet with a cover, a reading page, one page per species and an index. The engine also checks what a schema cannot: that look-alike refs name species in the guide, that ids are unique, that month and size text can be read, and that image files exist.",
+  "type": "object",
+  "required": ["title", "groups", "entries"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 80, "description": "The name of the guide." },
+    "subtitle": { "type": "string", "maxLength": 120 },
+    "author": { "type": "string", "maxLength": 60, "description": "Who compiled the guide." },
+    "edition": { "type": "string", "maxLength": 40, "description": "A short line above the cover art, such as \"First edition\"." },
+    "intro": { "type": "string", "maxLength": 700, "description": "A few lines for the reading page. A blank line starts a paragraph; lines that start with \"- \" form a list." },
+    "notice": { "type": "string", "maxLength": 200, "description": "A safety or accuracy note. It shows on the reading page and at the foot of every species page." },
+    "lang": { "type": "string", "pattern": "^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$", "default": "en", "description": "BCP 47 language tag. Arabic, Hebrew, Persian and Urdu set the page right to left." },
+    "theme": { "enum": ["victorian", "ranger", "sketchbook", "detective", "mycology"], "default": "victorian" },
+    "paper": { "enum": ["a6", "a5", "letter"], "default": "a6" },
+    "tabs": { "enum": ["right", "left", "alternate"], "default": "right", "description": "Which page edge carries the group tabs." },
+    "labels": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Your own words for the fixed labels on the pages.",
+      "properties": {
+        "marks": { "type": "string", "maxLength": 100 },
+        "season": { "type": "string", "maxLength": 100 },
+        "size": { "type": "string", "maxLength": 100 },
+        "habitat": { "type": "string", "maxLength": 100 },
+        "alike": { "type": "string", "maxLength": 100 },
+        "caution": { "type": "string", "maxLength": 100 },
+        "index": { "type": "string", "maxLength": 100 },
+        "howto": { "type": "string", "maxLength": 100 },
+        "species": { "type": "string", "maxLength": 100 },
+        "groups": { "type": "string", "maxLength": 100 },
+        "no": { "type": "string", "maxLength": 100 },
+        "page": { "type": "string", "maxLength": 100 },
+        "seeAlso": { "type": "string", "maxLength": 100 },
+        "noPicture": { "type": "string", "maxLength": 100 },
+        "plate": { "type": "string", "maxLength": 100 },
+        "notice": { "type": "string", "maxLength": 100 },
+        "by": { "type": "string", "maxLength": 100 },
+        "legendMarks": { "type": "string", "maxLength": 100 },
+        "legendSeason": { "type": "string", "maxLength": 100 },
+        "legendSize": { "type": "string", "maxLength": 100 },
+        "legendTabs": { "type": "string", "maxLength": 100 }
+      }
+    },
+    "cover": { "$ref": "#/$defs/plate", "description": "The drawing on the cover. Default: the first species' plate." },
+    "groups": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": { "$ref": "#/$defs/group" },
+      "description": "Groups of species. Each gets a colour tab on the page edge."
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 60,
+      "items": { "$ref": "#/$defs/entry" }
+    }
+  },
+  "$defs": {
+    "plate": {
+      "enum": [
+        "placeholder", "tree-round", "tree-spreading", "tree-conical", "tree-columnar", "tree-weeping",
+        "leaf-ovate", "leaf-serrate", "leaf-lobed", "leaf-maple", "leaf-palmate", "leaf-compound", "leaf-needles",
+        "flower-daisy", "flower-five", "flower-spider", "flower-raceme", "flower-trumpet", "flower-clover", "flower-bell",
+        "bird-robin", "bird-tit", "bird-greattit", "bird-thrush", "bird-songthrush", "bird-sparrow", "bird-finch", "bird-pigeon", "bird-wren",
+        "shore-scallop", "shore-spiral", "shore-limpet", "shore-mussel", "shore-crab", "shore-starfish", "shore-wrack", "shore-urchin",
+        "mushroom-convex", "mushroom-spotted", "mushroom-flat", "mushroom-bell", "mushroom-funnel", "mushroom-bolete", "mushroom-cluster", "mushroom-bracket"
+      ]
+    },
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{0,39}$" },
+    "hex": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "group": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "color": { "$ref": "#/$defs/hex", "description": "Tab colour. Default: the theme's palette, in order." }
+      }
+    },
+    "lookalike": {
+      "oneOf": [
+        { "$ref": "#/$defs/id" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "anyOf": [{ "required": ["ref"] }, { "required": ["name"] }],
+          "properties": {
+            "ref": { "$ref": "#/$defs/id", "description": "The id of a species in this guide. The page shows its page number as a cross-reference." },
+            "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "A species that is not in this guide." },
+            "tell": { "type": "string", "maxLength": 100, "description": "How to tell the two apart." }
+          }
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "required": ["name", "group", "features"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "$ref": "#/$defs/id", "description": "Default: made from the name." },
+        "name": { "type": "string", "minLength": 1, "maxLength": 40, "description": "The common name." },
+        "sci": { "type": "string", "maxLength": 60, "description": "The scientific name." },
+        "alt": { "type": "array", "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 40 }, "description": "Other names. Each one appears in the index." },
+        "group": { "type": "string", "description": "The id of one of the groups." },
+        "features": { "type": "array", "minItems": 2, "maxItems": 4, "items": { "type": "string", "minLength": 1, "maxLength": 64 }, "description": "Two to four short ID marks. They are numbered on the plate." },
+        "size": { "type": "string", "maxLength": 40, "description": "Numbers and a unit, such as \"8-15 m tall\". Units: mm, cm, m, in, ft." },
+        "season": {
+          "description": "Months as text, such as \"apr-jun, sep\" (ranges may wrap past December), or up to three labelled rows.",
+          "oneOf": [
+            { "type": "string" },
+            { "type": "array", "items": { "type": ["string", "integer"] } },
+            { "type": "object", "maxProperties": 3, "propertyNames": { "maxLength": 20 }, "additionalProperties": { "type": ["string", "array"] } }
+          ]
+        },
+        "habitat": { "type": "string", "maxLength": 140 },
+        "lookalikes": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/lookalike" } },
+        "image": { "type": "string", "description": "A relative path to a .png, .jpg, .webp, .gif or .svg file, up to 1.5 MB. It replaces the drawn plate." },
+        "plate": { "$ref": "#/$defs/plate", "default": "placeholder" },
+        "tint": { "$ref": "#/$defs/hex", "description": "The main colour of the drawn plate (petals, breast, cap, shell)." },
+        "tint2": { "$ref": "#/$defs/hex", "description": "The second colour of the drawn plate (leaves, back)." },
+        "caution": { "type": "string", "maxLength": 160, "description": "A warning shown in a box on the species page." }
+      }
+    }
+  }
+}

@@ -1,0 +1,210 @@
+# Garden birds of a fictional cul-de-sac. Real bird names, original text.
+title: Garden Birds of Thistledown Close
+subtitle: Ten regulars at the feeder, the hedge and the lawn
+author: Number 9, Thistledown Close
+edition: Spring notebook
+lang: en
+theme: ranger
+paper: a6
+intro: |
+  Sit still by a window with a cup of tea. Watch the feeder for ten minutes.
+  Note the size, the beak and the tail before you note the colour.
+
+groups:
+  - id: tits-finches
+    name: Tits and finches
+  - id: small-brown
+    name: Small brown birds
+  - id: thrushes
+    name: Thrushes
+  - id: big
+    name: Big and plump
+
+entries:
+  - id: blue-tit
+    name: Blue tit
+    sci: Cyanistes caeruleus
+    group: tits-finches
+    plate: bird-tit
+    tint: '#f2d23a'
+    tint2: '#5a86c8'
+    features:
+      - Blue cap and wings
+      - Yellow underside with a dark line down the middle
+      - Tiny, short beak
+    size: 10-12 cm long
+    season:
+      seen: all
+      nesting: mar-jun
+    habitat: Feeders, hedges and nest boxes.
+    lookalikes:
+      - ref: great-tit
+        tell: The great tit is larger and has a black head.
+
+  - id: great-tit
+    name: Great tit
+    sci: Parus major
+    group: tits-finches
+    plate: bird-greattit
+    tint: '#e8d034'
+    tint2: '#6f8a62'
+    features:
+      - Glossy black head with white cheeks
+      - Yellow underside with a bold black stripe
+      - Green back and blue-grey wings
+    size: 13-15 cm long
+    season:
+      seen: all
+      nesting: apr-jun
+    habitat: Feeders, tall trees and garden walls.
+    lookalikes:
+      - ref: blue-tit
+        tell: The blue tit is smaller and has a blue cap.
+
+  - id: goldfinch
+    name: Goldfinch
+    sci: Carduelis carduelis
+    group: tits-finches
+    plate: bird-finch
+    tint: '#d8352a'
+    tint2: '#9a7a50'
+    features:
+      - Red face with a white and black head
+      - Broad yellow bar across a black wing
+      - Pale, pointed beak
+    size: 12-13 cm long
+    season:
+      seen: all
+      song: mar-aug
+    habitat: Seed feeders and weedy corners.
+
+  - id: robin
+    name: Robin
+    sci: Erithacus rubecula
+    group: small-brown
+    plate: bird-robin
+    tint: '#e0642c'
+    tint2: '#7a6048'
+    features:
+      - Orange-red face and breast
+      - Round body and thin, dark beak
+      - Often tame and bold near people
+    size: 12-14 cm long
+    season:
+      seen: all
+      song: oct-mar
+    habitat: Borders, shed roofs and the handle of a spade.
+
+  - id: house-sparrow
+    name: House sparrow
+    sci: Passer domesticus
+    group: small-brown
+    plate: bird-sparrow
+    features:
+      - Stout, short beak
+      - Streaked brown back
+      - Male has a grey crown and a black bib
+    size: 14-16 cm long
+    season:
+      seen: all
+      nesting: apr-aug
+    habitat: Hedges, roof edges and bird tables, usually in groups.
+    lookalikes:
+      - ref: dunnock
+        tell: The dunnock has a thin beak and feeds alone on the ground.
+
+  - id: dunnock
+    name: Dunnock
+    sci: Prunella modularis
+    alt: [Hedge sparrow]
+    group: small-brown
+    plate: bird-sparrow
+    tint: '#8a8e96'
+    tint2: '#7a6048'
+    features:
+      - Thin, pointed beak
+      - Slate-grey head and chest
+      - Shuffles along the ground under the feeder
+    size: 13-15 cm long
+    season:
+      seen: all
+      song: jan-jun
+    habitat: Low hedges and the base of the feeder.
+    lookalikes:
+      - ref: house-sparrow
+        tell: The house sparrow is stouter and has a thick beak.
+
+  - id: wren
+    name: Wren
+    sci: Troglodytes troglodytes
+    group: small-brown
+    plate: bird-wren
+    features:
+      - Tiny, round body
+      - Tail held cocked up
+      - Loud, rattling song
+    size: 9-10 cm long
+    season:
+      seen: all
+      song: feb-jul
+    habitat: Dense ivy, wood piles and low shrubs.
+
+  - id: blackbird
+    name: Blackbird
+    sci: Turdus merula
+    group: thrushes
+    plate: bird-thrush
+    tint: '#f0a82c'
+    tint2: '#2e2a28'
+    features:
+      - Male is all black with a bright orange bill
+      - Female is dark brown with a streaked chest
+      - Runs and stops on the lawn
+    size: 23-26 cm long
+    season:
+      seen: all
+      song: feb-jul
+    habitat: Lawns, borders and the tops of fences at dusk.
+    lookalikes:
+      - name: Starling
+        tell: The starling is shorter-tailed and has a sharp, yellow bill.
+
+  - id: song-thrush
+    name: Song thrush
+    sci: Turdus philomelos
+    group: thrushes
+    plate: bird-songthrush
+    tint: '#ecd9ae'
+    tint2: '#8a6a4a'
+    features:
+      - Warm brown back
+      - Cream chest covered in dark spots
+      - Repeats each phrase of its song
+    size: 22-24 cm long
+    season:
+      seen: all
+      song: jan-jun
+    habitat: Lawns, hedges and the stone where it cracks snail shells.
+    lookalikes:
+      - name: Mistle thrush
+        tell: The mistle thrush is larger and has a greyer back.
+
+  - id: wood-pigeon
+    name: Wood pigeon
+    sci: Columba palumbus
+    group: big
+    plate: bird-pigeon
+    tint: '#d89aa8'
+    tint2: '#8a93a6'
+    features:
+      - Large, plump grey bird
+      - White patch on each side of the neck
+      - Small head with a short, pale beak
+    size: 38-43 cm long
+    season:
+      seen: all
+      nesting: mar-oct
+    habitat: Tall trees, roofs and lawns under the feeder.
+    lookalikes:
+      - name: Collared dove
+        tell: The collared dove is paler and has a thin black collar.
